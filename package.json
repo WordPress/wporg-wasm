@@ -9,6 +9,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@wordpress/env": "^5.7.0"
+    "@wordpress/env": "^12.3.0"
   }
 }
