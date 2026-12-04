@@ -7,7 +7,6 @@
 
 * Docker
 * Node/npm
-* Yarn
 * Composer
 
 ### Setup
@@ -15,7 +14,7 @@
 1. Set up repo dependencies.
 
     ```bash
-    yarn install
+    npm install
     ```
 
 1. Import libraries.
@@ -27,11 +26,11 @@
 1. Start the local environment.
 
     ```bash
-    yarn wp-env start
+    npx wp-env start
     ```
 ### Developing the block
 
 ```bash
 cd wasm-demo
-yarn start
+npm start
 ```
