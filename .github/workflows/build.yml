@@ -11,20 +11,24 @@ jobs:
             - name: Checkout repository
               uses: actions/checkout@ec3a7ce113134d7a93b817d10a8272cb61118579 # v2.4.0
 
-            - uses: actions/setup-node@v3
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
               with:
-                node-version: 16
+                node-version-file: ".nvmrc"
+                cache: "npm"
+                cache-dependency-path: |
+                  package-lock.json
+                  source/wp-content/themes/wporg-wasm/src/wasm-demo/package-lock.json
 
             - name: Install all dependencies
               run: |
                   composer install
-                  yarn
+                  npm ci
 
             - name: Build
               run: |
                   cd source/wp-content/themes/wporg-wasm/src/wasm-demo/
-                  yarn
-                  yarn build
+                  npm ci
+                  npm run build
                   
             - name: Trim the repo down to just the theme
               run: |
